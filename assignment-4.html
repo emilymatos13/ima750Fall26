@@ -1,24 +1,39 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<body>
-       <a style="color: Magenta;" href="Assignments.html">← Back to Assignments</a
 
-
-<title>♡ emi's music player</title>
+<title>♡ emi's music page</title>
 
 <style>
   body {
     background: #ff91c8;
     font-family: "Courier New", monospace;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
     margin: 0;
+    min-height: 100vh;
+  }
+
+  .back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: magenta;
+    font-size: 14px;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #a52a68;
   }
 
   .player {
@@ -75,25 +90,35 @@
 
 <body>
 
-<div class="player">
+<a class="back" href="Assignments.html">
+  ← Back to Assignments
+</a>
 
-  <img src="IMG_5664.JPG" alt="Photo">
+<div class="main">
 
-  <h3>PDA</h3>
-  <p>HONEYBADGER / swagsxn / mortdejay</p>
+  <h1>♡ emi's music page ♡</h1>
 
-  <button id="playButton">▶ PLAY</button>
+  <div class="player">
 
-  <div class="volume">
-    VOLUME
-    <input
-      type="range"
-      id="volume"
-      min="0"
-      max="1"
-      step="0.01"
-      value="0.7"
-    >
+    <img src="IMG_5664.JPG" alt="Photo">
+
+    <h3>PDA</h3>
+    <p>HONEYBADGER / swagsxn / mortdejay</p>
+
+    <button id="playButton">▶ PLAY</button>
+
+    <div class="volume">
+      VOLUME
+      <input
+        type="range"
+        id="volume"
+        min="0"
+        max="1"
+        step="0.01"
+        value="1"
+      >
+    </div>
+
   </div>
 
 </div>
@@ -108,7 +133,7 @@
   const playButton = document.getElementById("playButton");
   const volume = document.getElementById("volume");
 
-  song.volume = 0.7;
+  song.volume = 1;
 
   playButton.addEventListener("click", () => {
     if (song.paused) {
