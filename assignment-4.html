@@ -4,397 +4,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDA // audio archive</title>
+
+<title>♡ music player</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
+  body {
+    background: #ff91c8;
+    font-family: "Courier New", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     min-height: 100vh;
-    background-color: #100e1c;
-    background-image:
-        radial-gradient(#37304d 1px, transparent 1px);
-    background-size: 18px 18px;
-    color: #e6dafa;
-    font-family: 'VT323', monospace;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.desktop {
-    width: 100%;
-    max-width: 520px;
-}
-
-.top-label {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 9px;
-    color: #a68bff;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
-}
-
-.player {
-    border: 2px solid #a68bff;
-    background: #211c35;
-    box-shadow: 7px 7px 0 #080711;
-}
-
-.title-bar {
-    background: linear-gradient(90deg, #5945a0, #9273d6);
-    color: white;
-    padding: 9px 12px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 19px;
-}
-
-.window-buttons {
-    letter-spacing: 5px;
-}
-
-.player-content {
-    padding: 25px;
-}
-
-.album-art {
-    width: 100%;
-    height: 145px;
-    background: #171326;
-    border: 1px solid #695b91;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-    overflow: hidden;
-    position: relative;
-}
-
-.album-art span {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(25px, 8vw, 45px);
-    color: #b99bff;
-    text-shadow: 3px 3px #55418a;
-}
-
-.album-art small {
-    position: absolute;
-    bottom: 9px;
-    right: 12px;
-    color: #8e83a8;
-    font-size: 15px;
-}
-
-.status {
-    color: #8ef5c2;
-    font-size: 18px;
-    margin-bottom: 12px;
-}
-
-.song-title {
-    font-size: 32px;
     margin: 0;
-    color: white;
-}
+  }
 
-.artist {
-    font-size: 21px;
-    color: #b49edb;
-    margin: 4px 0 20px;
-}
-
-.track-info {
-    display: flex;
-    justify-content: space-between;
-    color: #9388ad;
-    font-size: 16px;
-    margin-bottom: 5px;
-}
-
-input[type="range"] {
-    width: 100%;
-    accent-color: #b99bff;
-    cursor: pointer;
-}
-
-.progress {
-    height: 7px;
-}
-
-.controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    margin: 22px 0;
-}
-
-.controls button {
-    background: #352b50;
-    color: #e6dafa;
-    border: 1px solid #8c77bb;
-    padding: 10px 15px;
-    font-family: 'VT323', monospace;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.controls button:hover {
-    background: #7962b5;
-    color: white;
-}
-
-.controls .play {
-    background: #b99bff;
-    color: #171126;
-    font-size: 25px;
-    min-width: 75px;
-}
-
-.volume-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #b49edb;
-    font-size: 18px;
-}
-
-.volume-row input {
-    width: 100px;
-}
-
-.bottom-bar {
-    border-top: 1px dashed #695b91;
-    margin-top: 22px;
-    padding-top: 12px;
-    display: flex;
-    justify-content: space-between;
-    color: #9585b5;
-    font-size: 16px;
-}
-
-.footer {
+  .player {
+    background: #ffc5e2;
+    border: 3px ridge white;
+    padding: 12px;
+    width: 230px;
     text-align: center;
-    color: #776b93;
-    font-size: 17px;
-    margin-top: 20px;
-}
+    box-shadow: 5px 5px #d94b98;
+  }
 
-a {
-    color: #b99bff;
-}
+  img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border: 2px solid white;
+  }
+
+  h3 {
+    font-size: 17px;
+    margin: 12px 0 3px;
+  }
+
+  p {
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+
+  button {
+    background: #fff0f8;
+    color: #a52a68;
+    border: 2px outset white;
+    padding: 7px 22px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:active {
+    border-style: inset;
+  }
+
+  .volume {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #d52b83;
+    cursor: pointer;
+  }
 </style>
 </head>
 
 <body>
 
-<div class="desktop">
+<div class="player">
 
-    <div class="top-label">
-        ★ PERSONAL AUDIO ARCHIVE // 001
-    </div>
+  <img src="IMG_5664.JPG" alt="Photo">
 
-    <div class="player">
+  <h3>PDA</h3>
+  <p>HONEYBADGER / swagsxn / mortdejay</p>
 
-        <div class="title-bar">
-            <span>♫ PDA.exe - WINAMP PLAYER</span>
-            <span class="window-buttons">_ □ X</span>
-        </div>
+  <button id="playButton">▶ PLAY</button>
 
-        <div class="player-content">
-
-            <div class="album-art">
-                <span>PDA</span>
-                <small>VOL. 001 / MP3</small>
-            </div>
-
-            <div class="status" id="status">
-                ● READY TO PLAY
-            </div>
-
-            <h1 class="song-title">
-                PDA
-            </h1>
-
-            <p class="artist">
-                HONEYBADGER (credits: swagsxn / mortdejay)
-            </p>
-
-            <div class="track-info">
-                <span id="currentTime">00:00</span>
-                <span id="duration">00:00</span>
-            </div>
-
-            <input
-                type="range"
-                id="progress"
-                class="progress"
-                value="0"
-                min="0"
-                max="100"
-                step="0.1"
-            >
-
-            <div class="controls">
-
-                <button onclick="skipBack()">
-                    |◀
-                </button>
-
-                <button
-                    class="play"
-                    id="playButton"
-                    onclick="togglePlay()"
-                >
-                    ▶ PLAY
-                </button>
-
-                <button onclick="skipForward()">
-                    ▶|
-                </button>
-
-            </div>
-
-            <div class="volume-row">
-                <span>VOL.</span>
-
-                <input
-                    type="range"
-                    id="volume"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    value="0.7"
-                >
-
-                <span id="volumeLabel">70%</span>
-            </div>
-
-            <div class="bottom-bar">
-                <span>MP3 // 320 KBPS</span>
-                <span>MADE FOR LISTENING ♥</span>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="footer">
-        you are listening to PDA.
-        <br>
-        <a href="index.html">← back to home</a>
-    </div>
+  <div class="volume">
+    VOLUME
+    <input
+      type="range"
+      id="volume"
+      min="0"
+      max="1"
+      step="0.01"
+      value="0.7"
+    >
+  </div>
 
 </div>
 
-<audio id="song"
-src="https://raw.githubusercontent.com/emilymatos13/ima750Fall26/main/PDA_credits_swagsxn__mortdejay.mp3"
-preload="metadata">
+<audio
+  id="song"
+  src="PDA_credits_swagsxn__mortdejay.mp3">
 </audio>
 
 <script>
+  const song = document.getElementById("song");
+  const playButton = document.getElementById("playButton");
+  const volume = document.getElementById("volume");
 
-const song = document.getElementById("song");
-const playButton = document.getElementById("playButton");
-const progress = document.getElementById("progress");
-const volume = document.getElementById("volume");
+  song.volume = 0.7;
 
-function togglePlay() {
-
+  playButton.addEventListener("click", () => {
     if (song.paused) {
-
-        song.play().then(() => {
-            playButton.innerHTML = "Ⅱ PAUSE";
-            document.getElementById("status").innerHTML =
-                "● NOW PLAYING";
-        }).catch(() => {
-            document.getElementById("status").innerHTML =
-                "⚠ AUDIO COULD NOT LOAD";
-        });
-
+      song.play();
+      playButton.textContent = "Ⅱ PAUSE";
     } else {
-
-        song.pause();
-        playButton.innerHTML = "▶ PLAY";
-        document.getElementById("status").innerHTML =
-            "● PAUSED";
-
+      song.pause();
+      playButton.textContent = "▶ PLAY";
     }
-}
+  });
 
-function formatTime(seconds) {
-    if (!Number.isFinite(seconds)) return "00:00";
+  song.addEventListener("ended", () => {
+    playButton.textContent = "▶ PLAY";
+  });
 
-    const min = Math.floor(seconds / 60);
-    const sec = Math.floor(seconds % 60);
-
-    return String(min).padStart(2, "0") +
-        ":" + String(sec).padStart(2, "0");
-}
-
-song.addEventListener("loadedmetadata", () => {
-    document.getElementById("duration").textContent =
-        formatTime(song.duration);
-});
-
-song.addEventListener("timeupdate", () => {
-
-    progress.value =
-        (song.currentTime / song.duration) * 100 || 0;
-
-    document.getElementById("currentTime").textContent =
-        formatTime(song.currentTime);
-
-});
-
-progress.addEventListener("input", () => {
-
-    if (Number.isFinite(song.duration)) {
-        song.currentTime =
-            (progress.value / 100) * song.duration;
-    }
-
-});
-
-function skipForward() {
-    song.currentTime = Math.min(
-        song.currentTime + 10,
-        song.duration || song.currentTime
-    );
-}
-
-function skipBack() {
-    song.currentTime = Math.max(
-        song.currentTime - 10, 0
-    );
-}
-
-volume.addEventListener("input", () => {
+  volume.addEventListener("input", () => {
     song.volume = volume.value;
-
-    document.getElementById("volumeLabel").textContent =
-        Math.round(volume.value * 100) + "%";
-});
-
-song.volume = 0.7;
-
-song.addEventListener("ended", () => {
-    playButton.innerHTML = "▶ PLAY";
-    document.getElementById("status").innerHTML =
-        "● PLAYBACK COMPLETE";
-});
-
-song.addEventListener("error", () => {
-    document.getElementById("status").innerHTML =
-        "⚠ CHECK AUDIO FILE";
-});
-
+  });
 </script>
 
 </body>
